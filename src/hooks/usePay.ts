@@ -3,14 +3,14 @@
 
 import { useState, useEffect, useCallback } from "react";
 import { useKKiaPay } from "kkiapay-react";
+import { useRouter } from "next/navigation";
 
 type PaymentStatus = "idle" | "loading" | "success" | "error";
 
 export function usePay() {
   const [paymentStatus, setPaymentStatus] = useState<PaymentStatus>("idle");
-
-  const { openKkiapayWidget, addKkiapayListener, removeKkiapayListener } =
-    useKKiaPay();
+  const { openKkiapayWidget, addKkiapayListener, removeKkiapayListener, closeKkiapayWidget } = useKKiaPay();
+  const router = useRouter();
 
   const open = useCallback(
     (paymentData: any) => {
@@ -18,9 +18,9 @@ export function usePay() {
         setPaymentStatus("loading");
         const data_params: any = {
           ...paymentData,
-          api_key: process.env.NEXT_PUBLIC_KKIAPAY_PUBLIC_KEY!, // Utilisation de la clé publique corrigée
-          theme: "#0095ff", // Couleur orange en hexadécimal
-          sandbox: false, // Activation du mode sandbox
+          api_key: process.env.NEXT_PUBLIC_KKIAPAY_PUBLIC_KEY!,
+          theme: "#0095ff",
+          sandbox: false,
         };
         openKkiapayWidget(data_params);
       }
@@ -36,7 +36,15 @@ export function usePay() {
   const failureHandler = useCallback((error: any) => {
     console.log(error);
     setPaymentStatus("error");
-  }, []);
+
+    // Après 4 secondes, on ferme le widget et on redirige
+    setTimeout(() => {
+      if (closeKkiapayWidget) {
+        closeKkiapayWidget();
+      }
+      router.push("/");
+    }, 4000);
+  }, [router, closeKkiapayWidget]);
 
   useEffect(() => {
     addKkiapayListener("success", successHandler);

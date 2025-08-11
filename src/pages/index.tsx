@@ -17,7 +17,9 @@ import {
   Shield,
   Truck,
   ArrowRight,
-  CheckCircle
+  CheckCircle,
+  MoreHorizontal,
+  Plus
 } from "lucide-react";
 import { mockVehicles, mockSpareParts } from "@/lib/mockData";
 
@@ -58,6 +60,12 @@ export default function HomePage() {
                   <Button size="lg" variant="outline" className="bg-transparent border-white text-white hover:bg-white hover:text-blue-800">
                     <Settings className="mr-2 h-5 w-5" />
                     Pièces détachées
+                  </Button>
+                </Link>
+                <Link href="/autres">
+                  <Button size="lg" variant="outline" className="bg-transparent border-white text-white hover:bg-white hover:text-blue-800">
+                    <Plus className="mr-2 h-5 w-5" />
+                   Autres
                   </Button>
                 </Link>
               </div>
