@@ -252,7 +252,7 @@ export default function Machinery() {
                       fill
                       sizes="(max-width: 768px) 100vw, 50vw"
                       className="rounded-lg object-contain"
-                      onError={(e) => { e.target.src = '/image/placeholder.jpg'; }} // Fallback for missing images
+                      onError={(e) => { (e.target as HTMLImageElement).src = '/image/placeholder.jpg'; }} // Fallback for missing images
                     />
                     {sortedMachinery[activeSlide].isNew && <Badge className="absolute top-2 left-2 bg-green-600">Nouveau</Badge>}
                     {sortedMachinery[activeSlide].promo && <Badge className="absolute top-2 right-2 bg-red-600">Promo</Badge>}
@@ -349,7 +349,7 @@ export default function Machinery() {
                       width={64}
                       height={64}
                       className="object-contain"
-                      onError={(e) => { e.target.src = '/image/placeholder.jpg'; }}
+                      onError={(e) => { (e.target as HTMLImageElement).src = '/image/placeholder.jpg'; }}
                     />
                   </button>
                 ))}
@@ -369,7 +369,7 @@ export default function Machinery() {
                       fill
                       sizes="(max-width: 768px) 100vw, 400px"
                       className="object-contain rounded"
-                      onError={(e) => { e.target.src = '/image/placeholder.jpg'; }}
+                      onError={(e) => { (e.target as HTMLImageElement).src = '/image/placeholder.jpg'; }}
                     />
                   </div>
                   <div className="flex-1">
